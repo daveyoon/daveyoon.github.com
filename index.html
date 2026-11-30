@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="David Yoon: engineer and founder. Founding engineer at Samasource, Head of Engineering at FWD.us, U.S. Digital Response, Antara and Cityblock. Now building with AI.">
+<meta property="og:title" content="David Yoon">
+<meta property="og:description" content="David Yoon: engineer and founder. Founding engineer at Samasource, Head of Engineering at FWD.us, U.S. Digital Response, Antara and Cityblock. Now building with AI.">
+<meta property="og:image" content="https://daveyoon.com/images/portrait.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="images/portrait.jpg">
+<title>David Yoon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one narrow column of compact, numbered lists; name left, a fact right. Dark first, light on toggle. */
+:root {
+  --bg: #0f0e0d; --fg: #ece8e1; --mid: #8d877e; --faint: #5d5850; --rule: #24221f; --hover: #191816; --accent: #9aa8ff; --chip: #1d1c1a;
+  --todo-bg: #3d3410; --todo-fg: #f3df8f;
+  --sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Geist Mono", ui-monospace, Menlo, monospace;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --bg: #faf9f7; --fg: #161514; --mid: #6f6b65; --faint: #a19c94; --rule: #e8e5e0; --hover: #f1efeb; --accent: #2b41ff; --chip: #f1efeb; --todo-bg: #fff0a6; --todo-fg: #4a3c00; color-scheme: light } }
+:root[data-theme="light"] { --bg: #faf9f7; --fg: #161514; --mid: #6f6b65; --faint: #a19c94; --rule: #e8e5e0; --hover: #f1efeb; --accent: #2b41ff; --chip: #f1efeb; --todo-bg: #fff0a6; --todo-fg: #4a3c00; color-scheme: light }
+* { box-sizing: border-box; }
+html { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 400 15px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+.page { max-width: 38rem; margin: 0 auto; padding-block: 1.75rem 4rem; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 2.5rem; }
+
+.top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.who { display: flex; align-items: center; gap: .65rem; font-weight: 600; letter-spacing: -.01em; }
+.who img { width: 1.75rem; height: 1.75rem; border-radius: 50%; object-fit: cover; }
+.tools { display: flex; gap: .4rem; }
+.tool { font: 400 .75rem/1 var(--mono); color: var(--mid); background: none; border: 1px solid var(--rule); border-radius: 6px; padding: .45rem .6rem; cursor: pointer; display: inline-flex; align-items: center; gap: .4rem; }
+.tool:hover { color: var(--fg); border-color: var(--faint); }
+.tool kbd { font: inherit; color: var(--faint); }
+.subnav { display: flex; flex-wrap: wrap; gap: .3rem .9rem; font: 400 .8rem/1 var(--mono); color: var(--mid); margin-top: -1.25rem; }
+.subnav a:hover, .subnav a[aria-current] { color: var(--fg); }
+
+.lede { margin: 0; font-size: 1.05rem; line-height: 1.6; color: var(--fg); text-wrap: pretty; }
+.lede + .lede { margin-top: .8rem; }
+.lede .m { color: var(--mid); }
+.lede a { border-bottom: 1px solid var(--rule); }
+.lede a:hover { color: var(--accent); border-color: var(--accent); }
+
+section > h2 { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; font: 500 .8rem/1 var(--sans); color: var(--mid); margin: 0 0 .35rem; }
+section > h2 a:hover { color: var(--fg); }
+section > h2 .more { font: 400 .72rem/1 var(--mono); color: var(--faint); }
+ol.rows { list-style: none; margin: 0; padding: 0; counter-reset: row; }
+.rows li { counter-increment: row; }
+.row { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr) auto; gap: .75rem; align-items: baseline; padding: .42rem .4rem; margin: 0 -.4rem; border-radius: 6px; }
+a.row:hover { background: var(--hover); }
+a.row:hover .t { color: var(--accent); }
+.row::before { content: counter(row); font: 400 .72rem/1 var(--mono); color: var(--faint); font-variant-numeric: tabular-nums; }
+.row .main { min-width: 0; display: flex; flex-wrap: wrap; column-gap: .5rem; align-items: baseline; }
+.row .t { font-weight: 500; }
+.row .d { color: var(--mid); font-size: .9rem; }
+.row .r { font: 400 .78rem/1 var(--mono); font-variant-numeric: tabular-nums; color: var(--mid); white-space: nowrap; text-align: right; }
+.row .r.hi { color: var(--fg); }
+@media (min-width: 620px) { .row .main { flex-wrap: nowrap; } .row .d { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } }
+
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; margin-top: .4rem; }
+.stat { background: var(--bg); padding: .8rem .85rem; display: grid; gap: .3rem; }
+.stat b { font: 500 1.25rem/1 var(--mono); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.stat span { font-size: .78rem; color: var(--mid); line-height: 1.3; }
+@media (max-width: 460px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.empty { color: var(--mid); margin: .4rem 0 0; font-size: .9rem; }
+.todo { background: var(--todo-bg); color: var(--todo-fg); font: 500 .7rem/1.4 var(--sans); padding: .05rem .35rem; border-radius: 4px; white-space: nowrap; }
+.foot { font: 400 .72rem/1.6 var(--mono); color: var(--faint); display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+.foot a:hover { color: var(--fg); }
+
+/* Search palette */
+.palette { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.45); display: grid; justify-items: center; align-items: start; padding: max(12vh, calc(env(safe-area-inset-top, 0px) + 2rem)) max(16px, env(safe-area-inset-right, 0px)) 1rem max(16px, env(safe-area-inset-left, 0px)); }
+.palette[hidden] { display: none; }
+.palette-box { width: 100%; max-width: 32rem; background: var(--bg); border: 1px solid var(--rule); border-radius: 10px; box-shadow: 0 20px 60px rgba(0,0,0,.4); overflow: hidden; }
+.palette input { width: 100%; border: 0; border-bottom: 1px solid var(--rule); background: transparent; color: var(--fg); font: 400 .95rem/1 var(--sans); padding: .9rem 1rem; outline: none; }
+.palette ul { list-style: none; margin: 0; padding: .35rem; max-height: 50vh; overflow-y: auto; }
+.palette li a { display: flex; justify-content: space-between; gap: 1rem; padding: .5rem .65rem; border-radius: 6px; }
+.palette li a .k { font: 400 .72rem/1.5 var(--mono); color: var(--faint); white-space: nowrap; }
+.palette li a[aria-selected="true"] { background: var(--hover); color: var(--accent); }
+.palette .none { padding: .8rem 1rem; color: var(--mid); font-size: .9rem; }
+
+/* Work chapters */
+.ph { font: 600 1.6rem/1.15 var(--sans); letter-spacing: -.03em; margin: 0 0 .6rem; }
+.ch { display: grid; gap: .9rem; scroll-margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
+.ch-head { display: grid; grid-template-columns: 1.5rem 1fr; gap: .75rem; align-items: baseline; }
+.ch-n { font: 400 .78rem/1 var(--mono); color: var(--faint); }
+.ch-k { font: 400 .74rem/1.3 var(--mono); color: var(--mid); margin: 0 0 .3rem; }
+.ch-t { font: 600 1.2rem/1.2 var(--sans); letter-spacing: -.02em; margin: 0; }
+.ch-body p { margin: 0 0 .8rem; text-wrap: pretty; }
+.ch-body p:last-child { margin-bottom: 0; }
+.ch-body a, .aside a, .metric a { border-bottom: 1px solid var(--rule); }
+.ch-body a:hover { color: var(--accent); border-color: var(--accent); }
+.facts { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: .7rem 1.25rem; padding: .8rem 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.facts dt { font: 400 .7rem/1.3 var(--mono); color: var(--faint); margin-bottom: .2rem; }
+.facts dd { margin: 0; font-size: .88rem; line-height: 1.4; }
+.links { display: flex; flex-wrap: wrap; gap: .35rem .9rem; margin: 0; font: 400 .76rem/1.5 var(--mono); }
+.links a { color: var(--accent); }
+.links a::after { content: " ↗"; }
+.links a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.aside, .metric, .flow { background: var(--chip); border-radius: 8px; padding: .9rem 1rem; margin: 0; }
+.aside p, .metric p { margin: 0; font-size: .9rem; }
+.aside-k { font: 400 .7rem/1.3 var(--mono) !important; color: var(--faint); margin-bottom: .45rem !important; }
+.metric b, .aside b { font-family: var(--mono); font-weight: 500; color: var(--fg); }
+.flow ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: .45rem; counter-reset: step; }
+@media (min-width: 620px) { .flow ol { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.flow li { counter-increment: step; display: grid; align-content: start; gap: .25rem; padding: .65rem .7rem; background: var(--bg); border-radius: 6px; }
+.flow li b { font: 500 .85rem/1.1 var(--sans); }
+.flow li b::before { content: counter(step) " "; font: 400 .7rem/1 var(--mono); color: var(--accent); }
+.flow li span { font-size: .8rem; line-height: 1.35; color: var(--mid); }
+.flow figcaption { margin-top: .7rem; font-size: .82rem; color: var(--mid); }
+.ch-next { margin: 0; color: var(--mid); font-size: .88rem; }
+.ch-next::before { content: "→ "; color: var(--faint); }
+.proj { margin-top: .2rem; }
+
+.candid { margin: 0; }
+.candid img { width: 100%; height: auto; max-width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 40% 35%; border-radius: 10px; display: block; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <a class="who" href="index.html"><img src="images/portrait.jpg" alt="" width="28" height="28">David Yoon</a>
+    <div class="tools"><button class="tool" id="search-btn" type="button">Search <kbd>⌘K</kbd></button><button class="tool" id="theme-btn" type="button" aria-label="Switch light or dark theme">Theme</button></div>
+  </header>
+  <nav class="subnav" aria-label="Site"><a href="index.html" aria-current="page">Home</a><a href="work.html">Work</a><a href="index.html#thinking">Writing</a><a href="index.html#places">Places</a><a href="index.html#now">Now</a></nav>
+  <div class="hello">
+    <p class="lede">Engineer and founder. I build products and the teams behind them, usually early, before a field has a playbook.</p>
+    <p class="lede"><span class="m">Founding engineer and CTO at</span> <a href="work.html#samasource">Samasource</a><span class="m">, where I built one of the first data annotation platforms in 2010. Head of Engineering at</span> <a href="work.html#fwd">FWD.us</a><span class="m">, then</span> <a href="work.html#twenty-twenty">U.S. Digital Response</a><span class="m">,</span> <a href="work.html#twenty-twenty">Antara</a> <span class="m">and</span> <a href="work.html#cityblock">Cityblock</a><span class="m">. Now building with AI at South Park Commons.</span></p>
+  </div>
+
+  <section aria-label="In numbers">
+    <div class="stats">
+      <div class="stat"><b>2010</b><span>Founding engineer, Samasource</span></div>
+      <div class="stat"><b>$20M+</b><span>Helped raise for Learning Equality</span></div>
+      <div class="stat"><b>700+</b><span>Election clerks staffed, Harris County</span></div>
+      <div class="stat"><b>First 10</b><span>Volunteers at U.S. Digital Response</span></div>
+      <div class="stat"><b>2017–21</b><span>Teaching at UC Berkeley Haas</span></div>
+      <div class="stat"><b>2</b><span>Hackathon finals, OpenAI and LangChain</span></div>
+    </div>
+  </section>
+
+  <section id="now" aria-labelledby="h-now">
+    <h2 id="h-now">Now</h2>
+    <ol class="rows">
+      <li><a class="row" href="work.html#now"><span class="main"><span class="t">YLab</span><span class="d">My company</span></span><span class="r hi">Now</span></a></li>
+      <li><a class="row" href="work.html#now"><span class="main"><span class="t">South Park Commons</span><span class="d">Healthcare group</span></span><span class="r hi">Now</span></a></li>
+      <li><span class="row"><span class="main"><span class="t">UNDP</span><span class="d">Advisor</span></span><span class="r hi">Now</span></span></li>
+      <li><span class="row"><span class="main"><span class="t">Untitled incubator</span><span class="d">A community for builders in the Netherlands and the EU</span></span><span class="r">Next</span></span></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="h-built">
+    <h2 id="h-built"><a href="work.html">Built</a><a class="more" href="work.html">the full story →</a></h2>
+    <ol class="rows">
+      <li><a class="row" href="work.html#now"><span class="main"><span class="t">OpenAI hackathon</span><span class="d">Finalist</span></span><span class="r">SPC</span></a></li>
+      <li><a class="row" href="work.html#now"><span class="main"><span class="t">LangChain memory hackathon</span><span class="d">Finalist</span></span><span class="r">SPC</span></a></li>
+      <li><a class="row" href="work.html#cityblock"><span class="main"><span class="t">Cityblock Health</span><span class="d">Head of Member Engagement</span></span><span class="r">2020–22</span></a></li>
+      <li><a class="row" href="work.html#twenty-twenty"><span class="main"><span class="t">U.S. Digital Response</span><span class="d">Early volunteer, tech lead</span></span><span class="r">2020</span></a></li>
+      <li><a class="row" href="work.html#twenty-twenty"><span class="main"><span class="t">Antara Health</span><span class="d">Head of Engineering</span></span><span class="r">2020</span></a></li>
+      <li><a class="row" href="work.html#twenty-twenty"><span class="main"><span class="t">Project N95</span><span class="d">Engineering</span></span><span class="r">2020</span></a></li>
+      <li><a class="row" href="work.html#fwd"><span class="main"><span class="t">FWD.us</span><span class="d">Head of Engineering</span></span><span class="r">2013–16</span></a></li>
+      <li><a class="row" href="work.html#samasource"><span class="main"><span class="t">Samasource</span><span class="d">Founding engineer &amp; CTO</span></span><span class="r">2010</span></a></li>
+      <li><a class="row" href="work.html#new-york"><span class="main"><span class="t">DonorsChoose</span><span class="d">Tech lead</span></span><span class="r">NYC</span></a></li>
+      <li><a class="row" href="work.html#new-york"><span class="main"><span class="t">SparkNotes</span><span class="d">Engineer</span></span><span class="r">NYC</span></a></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="h-shipped">
+    <h2 id="h-shipped">Shipped</h2>
+    <ol class="rows">
+      <li><a class="row" href="https://artaeonbooks.ca/"><span class="main"><span class="t">Aeon Press</span><span class="d">Independent poetry press, Halifax</span></span><span class="r">Halifax</span></a></li>
+      <li><a class="row" href="work.html#twenty-twenty"><span class="main"><span class="t">Harris County election clerks</span><span class="d">7,000+ applications, award-winning</span></span><span class="r">USDR</span></a></li>
+      <li><a class="row" href="work.html#twenty-twenty"><span class="main"><span class="t">PPE marketplace</span><span class="d">Protective equipment for health workers</span></span><span class="r">N95</span></a></li>
+      <li><a class="row" href="work.html#fwd"><span class="main"><span class="t">Built by Immigrants</span><span class="d">Storytelling for advocacy, launched at SXSW</span></span><span class="r">FWD.us</span></a></li>
+      <li><a class="row" href="work.html#fwd"><span class="main"><span class="t">Push4Reform</span><span class="d">Advocacy tools for supporters</span></span><span class="r">FWD.us</span></a></li>
+      <li><a class="row" href="work.html#fwd"><span class="main"><span class="t">Hustle</span><span class="d">Incubated; early SMS for advocacy</span></span><span class="r">FWD.us</span></a></li>
+      <li><a class="row" href="work.html#fwd"><span class="main"><span class="t">Immigrant Heritage Month</span><span class="d">Launched</span></span><span class="r">FWD.us</span></a></li>
+      <li><a class="row" href="work.html#samasource"><span class="main"><span class="t">SamaHub</span><span class="d">Early data annotation platform</span></span><span class="r">2010</span></a></li>
+    </ol>
+  </section>
+
+  <section id="boards" aria-labelledby="h-boards">
+    <h2 id="h-boards">Boards &amp; advising</h2>
+    <ol class="rows">
+      <li><a class="row" href="work.html#samasource"><span class="main"><span class="t">Foundation for Learning Equality</span><span class="d">Board, since KA Lite</span></span><span class="r hi">$20M+</span></a></li>
+      <li><a class="row" href="work.html#samasource"><span class="main"><span class="t">Timby</span><span class="d">Board</span></span><span class="r">Board</span></a></li>
+      <li><a class="row" href="work.html#samasource"><span class="main"><span class="t">Code for America</span><span class="d">Early mentor</span></span><span class="r">2010–</span></a></li>
+      <li><span class="row"><span class="main"><span class="t">Shara</span><span class="d">Advisor</span></span><span class="r">2021–</span></span></li>
+      <li><span class="row"><span class="main"><span class="t">World Bank</span><span class="d">Advisor</span></span><span class="r">Advisor</span></span></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="h-invest">
+    <h2 id="h-invest">Invest</h2>
+    <ol class="rows">
+      <li><span class="row"><span class="main"><span class="t">Purpose Built</span></span><span class="r">Venture partner</span></span></li>
+      <li><span class="row"><span class="main"><span class="t">Untitled</span></span><span class="r">Angel</span></span></li>
+      <li><span class="row"><span class="main"><span class="t">Skytrain</span></span><span class="r">Angel</span></span></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="h-taught">
+    <h2 id="h-taught">Taught &amp; spoke</h2>
+    <ol class="rows">
+      <li><a class="row" href="work.html#fwd"><span class="main"><span class="t">UC Berkeley Haas</span><span class="d">Civic Technology</span></span><span class="r">2017–21</span></a></li>
+      <li><a class="row" href="work.html#samasource"><span class="main"><span class="t">Nairuby</span><span class="d">Started Nairobi’s Ruby community</span></span><span class="r">Nairobi</span></a></li>
+      <li><a class="row" href="work.html#samasource"><span class="main"><span class="t">Microwork talks</span><span class="d">NASA Ames, Stanford, Google, Monterey</span></span><span class="r">Samasource</span></a></li>
+    </ol>
+  </section>
+
+  <section id="thinking" aria-labelledby="h-thinking">
+    <h2 id="h-thinking">Writing</h2>
+    <p class="empty">Essays on AI, building products and teams, and healthcare. First pieces soon.</p>
+  </section>
+
+  <section id="reading" aria-labelledby="h-reading">
+    <h2 id="h-reading">Reading I come back to</h2>
+    <ol class="rows">
+      <li><a class="row" href="https://hbr.org/2013/02/why-the-world-needs-tri-sector"><span class="main"><span class="t">Why the World Needs Tri-Sector Leaders</span><span class="d">Business, government and nonprofits</span></span><span class="r">HBR · 2013</span></a></li>
+    </ol>
+  </section>
+
+  <section id="places" aria-labelledby="h-places">
+    <h2 id="h-places">Places</h2>
+    <ol class="rows">
+      <li><span class="row"><span class="main"><span class="t">Halifax</span><span class="d">Grew up</span></span><span class="r">44.65°N</span></span></li>
+      <li><span class="row"><span class="main"><span class="t">Montreal</span><span class="d">McGill</span></span><span class="r">45.50°N</span></span></li>
+      <li><span class="row"><span class="main"><span class="t">New York</span><span class="d">SparkNotes, DonorsChoose</span></span><span class="r">40.71°N</span></span></li>
+      <li><span class="row"><span class="main"><span class="t">Brazil</span><span class="d">Ashoka, CDI</span></span><span class="r">—</span></span></li>
+      <li><span class="row"><span class="main"><span class="t">San Francisco</span><span class="d">Samasource, FWD.us, USDR, Cityblock, SPC</span></span><span class="r">37.77°N</span></span></li>
+      <li><span class="row"><span class="main"><span class="t">Nairobi</span><span class="d">Samasource, Antara</span></span><span class="r">1.29°S</span></span></li>
+      <li><span class="row"><span class="main"><span class="t">Amsterdam</span><span class="d">Now</span></span><span class="r">52.37°N</span></span></li>
+    </ol>
+  </section>
+
+  <section id="links" aria-labelledby="h-links">
+    <h2 id="h-links">Links</h2>
+    <ol class="rows">
+      <li><span class="row"><span class="main"><span class="t">Email</span></span><span class="r" style="user-select:all">dave.yoon@gmail.com</span></span></li>
+      <li><a class="row" href="https://www.linkedin.com/in/daveyoon/"><span class="main"><span class="t">LinkedIn</span></span><span class="r">in/daveyoon</span></a></li>
+      <li><a class="row" href="https://github.com/daveyoon"><span class="main"><span class="t">GitHub</span></span><span class="r">daveyoon</span></a></li>
+      <li><a class="row" href="https://x.com/_daveyoon"><span class="main"><span class="t">X</span></span><span class="r">@_daveyoon</span></a></li>
+    </ol>
+  </section>
+
+  <footer class="foot"><span>daveyoon.com</span><span>Updated November 2026</span></footer>
+
+</div>
+<div class="palette" id="palette" hidden><div class="palette-box" role="dialog" aria-label="Search the site"><input id="pal-input" type="text" placeholder="Search work, chapters, links…" autocomplete="off" aria-controls="pal-list"><ul id="pal-list" role="listbox"></ul></div></div>
+<script>window.SEARCH_ITEMS = [
+  {t:"Work: the full story", k:"page", u:"work.html"},
+  {t:"Origins", k:"chapter 1", u:"work.html#origins"},
+  {t:"New York: SparkNotes, DonorsChoose", k:"chapter 2", u:"work.html#new-york"},
+  {t:"Between: Earth Institute, Brazil", k:"chapter 3", u:"work.html#brazil"},
+  {t:"Samasource", k:"chapter 4 · 2010", u:"work.html#samasource"},
+  {t:"SamaHub", k:"Samasource", u:"work.html#samasource"},
+  {t:"Microwork", k:"Samasource", u:"work.html#samasource"},
+  {t:"Nairuby", k:"Nairobi", u:"work.html#samasource"},
+  {t:"FWD.us & Berkeley", k:"chapter 5 · 2013–16", u:"work.html#fwd"},
+  {t:"Built by Immigrants", k:"FWD.us", u:"work.html#fwd"},
+  {t:"Push4Reform", k:"FWD.us", u:"work.html#fwd"},
+  {t:"Hustle", k:"FWD.us", u:"work.html#fwd"},
+  {t:"Immigrant Heritage Month", k:"FWD.us", u:"work.html#fwd"},
+  {t:"UC Berkeley Haas", k:"teaching · 2017–21", u:"work.html#fwd"},
+  {t:"Into healthcare: Antara, USDR, Project N95", k:"chapter 6", u:"work.html#twenty-twenty"},
+  {t:"Harris County election clerks", k:"USDR · 2020", u:"work.html#twenty-twenty"},
+  {t:"Cityblock Health", k:"chapter 7 · 2020–22", u:"work.html#cityblock"},
+  {t:"Back to AI: South Park Commons, YLab", k:"chapter 8 · now", u:"work.html#now"},
+  {t:"UNDP", k:"advisor · now", u:"index.html#now"},
+  {t:"Untitled incubator", k:"Netherlands & EU · next", u:"index.html#now"},
+  {t:"Aeon Press", k:"Halifax", u:"https://artaeonbooks.ca/"},
+  {t:"OpenAI hackathon", k:"finalist", u:"work.html#now"},
+  {t:"LangChain memory hackathon", k:"finalist", u:"work.html#now"},
+  {t:"Foundation for Learning Equality", k:"board", u:"index.html#boards"},
+  {t:"Timby", k:"board", u:"index.html#boards"},
+  {t:"Code for America", k:"mentor · since 2010", u:"work.html#samasource"},
+  {t:"Shara", k:"advisor · since 2021", u:"index.html#boards"},
+  {t:"Writing", k:"section", u:"index.html#thinking"},
+  {t:"Reading I come back to", k:"section", u:"index.html#reading"},
+  {t:"Why the World Needs Tri-Sector Leaders", k:"HBR · 2013", u:"https://hbr.org/2013/02/why-the-world-needs-tri-sector"},
+  {t:"Places", k:"section", u:"index.html#places"},
+  {t:"Email", k:"dave.yoon@gmail.com", u:"index.html#links"},
+  {t:"LinkedIn", k:"in/daveyoon", u:"https://www.linkedin.com/in/daveyoon/"},
+  {t:"GitHub", k:"daveyoon", u:"https://github.com/daveyoon"}
+];
+</script>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  try { var saved = localStorage.getItem('theme'); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
+  var themeBtn = document.getElementById('theme-btn');
+  if (themeBtn) themeBtn.addEventListener('click', function () {
+    var cur = root.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    var next = cur === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+
+  // Search: every row and chapter on the site, filtered as you type.
+  var items = window.SEARCH_ITEMS || [];
+  var pal = document.getElementById('palette'), input = document.getElementById('pal-input'), list = document.getElementById('pal-list');
+  var sel = 0, shown = [], opener = null;
+  function render() {
+    var q = input.value.trim().toLowerCase();
+    shown = items.filter(function (it) { return !q || (it.t + ' ' + it.k).toLowerCase().indexOf(q) > -1; }).slice(0, 12);
+    if (sel >= shown.length) sel = 0;
+    list.innerHTML = shown.length ? '' : '<li class="none">Nothing matches that.</li>';
+    shown.forEach(function (it, i) {
+      var li = document.createElement('li'), a = document.createElement('a');
+      a.href = it.u; a.setAttribute('role', 'option'); a.setAttribute('aria-selected', String(i === sel));
+      a.innerHTML = '<span></span><span class="k"></span>';
+      a.firstChild.textContent = it.t; a.lastChild.textContent = it.k;
+      a.addEventListener('click', close);
+      li.appendChild(a); list.appendChild(li);
+    });
+  }
+  function open() { opener = document.activeElement; pal.hidden = false; input.value = ''; sel = 0; render(); input.focus(); }
+  function close() { pal.hidden = true; if (opener && opener.focus) opener.focus(); }
+  var sBtn = document.getElementById('search-btn');
+  if (sBtn) sBtn.addEventListener('click', open);
+  pal.addEventListener('click', function (e) { if (e.target === pal) close(); });
+  input.addEventListener('input', function () { sel = 0; render(); });
+  document.addEventListener('keydown', function (e) {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); pal.hidden ? open() : close(); return; }
+    if (pal.hidden) return;
+    if (e.key === 'Escape') { close(); }
+    else if (e.key === 'ArrowDown') { e.preventDefault(); sel = Math.min(sel + 1, shown.length - 1); render(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); sel = Math.max(sel - 1, 0); render(); }
+    else if (e.key === 'Enter' && shown[sel]) { e.preventDefault(); var u = shown[sel].u; close(); location.href = u; }
+  });
+})();
+</script>
+
+
+</body>
+</html>
