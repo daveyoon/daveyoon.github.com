@@ -72,6 +72,11 @@ a.row:hover .t { color: var(--accent); }
 .todo { background: var(--todo-bg); color: var(--todo-fg); font: 500 .7rem/1.4 var(--sans); padding: .05rem .35rem; border-radius: 4px; white-space: nowrap; }
 .foot { font: 400 .72rem/1.6 var(--mono); color: var(--faint); display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
 .foot a:hover { color: var(--fg); }
+.foot { align-items: center; }
+.social { display: inline-flex; gap: .9rem; }
+.social a { display: inline-flex; color: var(--mid); }
+.social a:hover { color: var(--fg); }
+.social svg { width: 16px; height: 16px; fill: currentColor; display: block; }
 
 /* Search palette */
 .palette { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.45); display: grid; justify-items: center; align-items: start; padding: max(12vh, calc(env(safe-area-inset-top, 0px) + 2rem)) max(16px, env(safe-area-inset-right, 0px)) 1rem max(16px, env(safe-area-inset-left, 0px)); }
@@ -142,11 +147,11 @@ a.row:hover .t { color: var(--accent); }
     <ol class="rows">
       <li><a class="row" href="#origins"><span class="main"><span class="t">Origins</span><span class="d">Halifax, McGill, computer vision for robotics</span></span><span class="r soft">Halifax</span></a></li>
       <li><a class="row" href="#new-york"><span class="main"><span class="t">New York</span><span class="d">SparkNotes, Alexander Interactive, DonorsChoose</span></span><span class="r soft">NYC</span></a></li>
-      <li><a class="row" href="#brazil"><span class="main"><span class="t">Between</span><span class="d">Earth Institute, a year in Brazil with Ashoka</span></span><span class="r soft">Brazil</span></a></li>
-      <li><a class="row" href="#samasource"><span class="main"><span class="t">Samasource</span><span class="d">Founding engineer &amp; CTO, microwork, Nairobi</span></span><span class="r">2010</span></a></li>
-      <li><a class="row" href="#fwd"><span class="main"><span class="t">FWD.us &amp; Berkeley</span><span class="d">Engineering for immigration reform, then teaching</span></span><span class="r">2013</span></a></li>
-      <li><a class="row" href="#twenty-twenty"><span class="main"><span class="t">Into healthcare</span><span class="d">Antara, U.S. Digital Response, Project N95</span></span><span class="r">2020</span></a></li>
-      <li><a class="row" href="#cityblock"><span class="main"><span class="t">Cityblock Health</span><span class="d">Member engagement for complex care</span></span><span class="r">2020</span></a></li>
+      <li><a class="row" href="#brazil"><span class="main"><span class="t">Ashoka</span><span class="d">CDI</span></span><span class="r soft">Rio</span></a></li>
+      <li><a class="row" href="#samasource"><span class="main"><span class="t">Samasource</span><span class="d">Founding engineer &amp; CTO, microwork, Nairobi</span></span><span class="r soft">SF · Nairobi</span></a></li>
+      <li><a class="row" href="#fwd"><span class="main"><span class="t">FWD.us &amp; Berkeley</span><span class="d">Engineering for immigration reform, then teaching</span></span><span class="r soft">SF</span></a></li>
+      <li><a class="row" href="#twenty-twenty"><span class="main"><span class="t">Into healthcare</span><span class="d">Antara, U.S. Digital Response, Project N95</span></span><span class="r soft">SF</span></a></li>
+      <li><a class="row" href="#cityblock"><span class="main"><span class="t">Cityblock Health</span><span class="d">Member engagement for complex care</span></span><span class="r soft">SF</span></a></li>
       <li><a class="row" href="#now"><span class="main"><span class="t">Back to AI</span><span class="d">South Park Commons, hackathons, YLab</span></span><span class="r">Now</span></a></li>
     </ol>
   </section>
@@ -162,9 +167,9 @@ a.row:hover .t { color: var(--accent); }
   <article class="ch" id="new-york">
     <header class="ch-head"><span class="ch-n">02</span><div><p class="ch-k">New York</p><h2 class="ch-t">Learning to ship</h2></div></header>
     <div class="ch-body">
-      <p>At SparkNotes I built for a huge audience for the first time, and it was fun. The founders understood the early internet better than almost anyone; they went on to start OkCupid. SparkNotes was early in edtech, and it ran on Perl.</p>
+      <p>At SparkNotes I built for a huge audience for the first time. The founders understood the early internet better than almost anyone; they went on to start OkCupid. SparkNotes was early in edtech.</p>
       <p>At Alexander Interactive, an agency that later became Cake &amp; Arrow, I learned to run teams and projects. I became a tech lead and led half the developer team, ran lunchtime workshops on software fundamentals, moved from Java to Ruby and Python, and gave talks in the Rails community.</p>
-      <p>There I was tech lead for DonorsChoose, then an early crowdfunding platform for public-school teachers. It was the first time something I built clearly did good, and I loved the team.</p>
+      <p>There I was tech lead for DonorsChoose, then an early crowdfunding platform for public-school teachers. It was the first time something I built clearly did good.</p>
     </div>
     <dl class="facts">
       <div><dt>SparkNotes</dt><dd>Engineer</dd></div>
@@ -176,19 +181,19 @@ a.row:hover .t { color: var(--accent); }
   </article>
 
   <article class="ch" id="brazil">
-    <header class="ch-head"><span class="ch-n">03</span><div><p class="ch-k">New York · Brazil</p><h2 class="ch-t">Between</h2></div></header>
+    <header class="ch-head"><span class="ch-n">03</span><div><p class="ch-k">New York · Rio de Janeiro</p><h2 class="ch-t">Ashoka</h2></div></header>
     <div class="ch-body">
-      <p>New York pulled me outside software. I started reading economics, spent time at the Earth Institute, and then spent a year in Brazil with Ashoka, working on education projects for low-income communities with CDI.</p>
+      <p>New York pulled me outside software. I started reading economics, spent time at the Earth Institute, and then spent a year in Rio de Janeiro with Ashoka, working on education projects for low-income communities with CDI.</p>
     </div>
-    <p class="ch-next">In 2010 I moved to San Francisco with offers from Airbnb and Samasource.</p>
+    <p class="ch-next">In 2010 I moved to San Francisco.</p>
   </article>
 
   <article class="ch" id="samasource">
     <header class="ch-head"><span class="ch-n">04</span><div><p class="ch-k">San Francisco · Nairobi · 2010</p><h2 class="ch-t">Samasource</h2></div></header>
     <div class="ch-body">
-      <p>Leila Janah recruited me, and I chose Samasource over Airbnb. I joined as founding engineer and CTO. With a small group of talented, idealistic engineers I built SamaHub, one of the first human-in-the-loop platforms. It broke large data projects into small tasks done by people in East Africa and elsewhere: the labeled data machine learning runs on, years before that was an industry.</p>
+      <p>Leila Janah recruited me to Samasource as founding engineer and CTO. With a small group of talented, idealistic engineers I built SamaHub, one of the first human-in-the-loop platforms. It broke large data projects into small tasks done by people in East Africa and elsewhere: the labeled data machine learning runs on, years before that was an industry.</p>
       <p>Samasource coined the term <a href="https://www.youtube.com/watch?v=1Ce9EfF2lHE">microwork</a>. We worked with development economists to measure the model’s impact and with labor economists to design good working conditions, and I consulted on the World Bank’s <a href="https://documents.worldbank.org/curated/en/529481468140639204/pdf/ACS36850ESW0P1015B00PUBLIC00A9R7B83.pdf">report on microwork for development</a>. The model was written up in Harvard Business Review as <a href="https://hbr.org/2012/12/the-microwork-solution">The Microwork Solution</a>.</p>
-      <p>I spent a lot of time in Nairobi and loved it. The city had just been connected by new undersea cables, big tech companies were arriving, and it was a hotbed of innovation. I helped open Samasource’s office, started Nairuby, the city’s Ruby community, and joined the local CTO community.</p>
+      <p>I spent a lot of time in Nairobi. The city had just been connected by new undersea cables, big tech companies were arriving, and it was a hotbed of innovation. I helped open Samasource’s office, started Nairuby, the city’s Ruby community, in 2013, and joined the local CTO community.</p>
     </div>
     <figure class="flow" aria-labelledby="flow-cap">
       <p class="aside-k" id="flow-cap">How SamaHub worked</p>
@@ -199,7 +204,7 @@ a.row:hover .t { color: var(--accent); }
         <li><b>Collect</b><span>Gather responses at scale</span></li>
         <li><b>Check</b><span>Score work against gold data for quality assurance</span></li>
       </ol>
-      <figcaption>Proprietary, so no screenshots. It grew quickly, and its impact was studied in published randomized controlled trials.</figcaption>
+      <figcaption>It grew quickly, and its impact was studied in published randomized controlled trials.</figcaption>
     </figure>
     <dl class="facts">
       <div><dt>Role</dt><dd>Founding engineer &amp; CTO</dd></div>
@@ -210,7 +215,7 @@ a.row:hover .t { color: var(--accent); }
     <p class="links"><a href="https://www.youtube.com/watch?v=1Ce9EfF2lHE">Leila Janah on microwork (TEDx)</a><a href="https://www.sama.com/">Sama</a><a href="https://hbr.org/2012/12/the-microwork-solution">The Microwork Solution (HBR)</a><a href="https://documents.worldbank.org/curated/en/529481468140639204/pdf/ACS36850ESW0P1015B00PUBLIC00A9R7B83.pdf">World Bank report</a><a href="https://github.com/nairuby">Nairuby</a></p>
     <div class="aside">
       <p class="aside-k">Alongside</p>
-      <p>Tech for good was young in 2010. I became an early mentor at Code for America (I knew its founder, Jen Pahlka, from DonorsChoose), got involved with IDEO.org, mentored at San Francisco’s Ruby groups, helped shape the first idea for Timby and joined its board, and joined the advisory board of KA Lite, Khan Academy’s offline version. It became the Foundation for Learning Equality. I’m on its board and have helped it raise more than <b>$20M</b>.</p>
+      <p>Tech for good was young in 2010. I became an early mentor at Code for America, got involved with IDEO.org, mentored at San Francisco’s Ruby groups, helped shape the first idea for Timby and joined its board, and joined the advisory board of KA Lite, Khan Academy’s offline version. It became the Foundation for Learning Equality. I’m on its board and have helped it raise more than <b>$20M</b>.</p>
     </div>
     <p class="ch-next">From building platforms to building for politics.</p>
   </article>
@@ -218,7 +223,7 @@ a.row:hover .t { color: var(--accent); }
   <article class="ch" id="fwd">
     <header class="ch-head"><span class="ch-n">05</span><div><p class="ch-k">San Francisco · 2013–2016</p><h2 class="ch-t">FWD.us &amp; Berkeley</h2></div></header>
     <div class="ch-body">
-      <p>Aditya Agarwal and Darius Contractor recruited me to FWD.us as Head of Engineering. I worked with Joe Green and a team of technologists on comprehensive immigration reform. We had room to experiment, and we shipped a lot. Built by Immigrants, a storytelling platform for advocacy, launched at SXSW. Push4Reform gave supporters advocacy tools, with features like those Brigade and Town Hall later offered. We incubated the Hustle team, one of the first uses of SMS for advocacy, launched Immigrant Heritage Month, hosted several hackathons, and recruited a large number of volunteers. I learned how politics and advocacy actually work, from operators in both parties.</p>
+      <p>Aditya Agarwal and Darius Contractor recruited me to FWD.us as Head of Engineering. I worked with Joe Green and a team of technologists on comprehensive immigration reform. We had room to experiment, and we shipped a lot. Built by Immigrants, a storytelling platform for advocacy, launched at SXSW. Push4Reform gave supporters advocacy tools. We incubated the Hustle team, one of the first uses of SMS for advocacy, launched Immigrant Heritage Month, hosted several hackathons, and recruited a large number of volunteers. I learned how politics and advocacy actually work, from operators in both parties.</p>
       <p>That led to teaching. From 2017 to 2021 I co-taught Civic Technology at UC Berkeley Haas with David Evan Harris, and Social Movements and Social Media. Guests included Robin Carnahan and former CTOs of both the DNC and the RNC.</p>
     </div>
     <dl class="facts">
@@ -231,10 +236,10 @@ a.row:hover .t { color: var(--accent); }
   </article>
 
   <article class="ch" id="twenty-twenty">
-    <header class="ch-head"><span class="ch-n">06</span><div><p class="ch-k">Nairobi · San Francisco · 2020</p><h2 class="ch-t">Into healthcare</h2></div></header>
+    <header class="ch-head"><span class="ch-n">06</span><div><p class="ch-k">San Francisco · 2020</p><h2 class="ch-t">Into healthcare</h2></div></header>
     <div class="ch-body">
       <p>In early 2020 I moved into healthcare. Kuang Chen, whom I’d met while building Samasource, was starting Antara Health, a virtual-first primary care company in Nairobi. I flew there and helped get it off the ground as Head of Engineering.</p>
-      <p>Then COVID reached Nairobi in March and I flew back to San Francisco. Jen Pahlka and Raylene Yung were starting U.S. Digital Response to help governments through the crisis, and I was one of its first ten volunteers. I also helped launch Project N95 and led engineering for its PPE marketplace. That year my work split between COVID response and public assistance with government, and healthcare, first at Antara and then at Cityblock.</p>
+      <p>Then COVID reached Nairobi in March and I flew back to San Francisco. Jen Pahlka and Raylene Yung were starting U.S. Digital Response to help governments through the crisis, and I was one of its first ten volunteers. I also helped launch Project N95 and led engineering for its PPE marketplace. That year my work split between COVID response and public assistance with government, and healthcare, first at Antara and then, from 2021, at Cityblock.</p>
     </div>
     <dl class="facts">
       <div><dt>Antara Health</dt><dd>Head of Engineering</dd></div>
@@ -246,13 +251,13 @@ a.row:hover .t { color: var(--accent); }
       <p>I was tech lead for the USDR team that built Harris County’s student election clerk system, in under two weeks. It processed <b>7,000+</b> applications and staffed <b>700+</b> clerks at <b>100+</b> polling places, with almost no lines on Election Day. It won a 2020 Clearinghouse Award from the U.S. Election Assistance Commission.</p>
     </div>
     <p class="links"><a href="https://www.notboring.co/p/antara-health-natively-integrated">Antara (Not Boring)</a><a href="https://www.usdigitalresponse.org/resources/automating-harris-countys-student-election-clerk-program">Harris County case study</a><a href="https://www.newyorker.com/news/letter-from-trumps-washington/the-coronavirus-and-how-the-united-states-ended-up-with-nurses-wearing-garbage-bags">Project N95 (New Yorker)</a></p>
-    <p class="ch-next">Later that year I joined Cityblock Health in the US.</p>
+    <p class="ch-next">In 2021 I joined Cityblock Health in the US.</p>
   </article>
 
   <article class="ch" id="cityblock">
-    <header class="ch-head"><span class="ch-n">07</span><div><p class="ch-k">US · 2020–2022</p><h2 class="ch-t">Cityblock Health</h2></div></header>
+    <header class="ch-head"><span class="ch-n">07</span><div><p class="ch-k">San Francisco · 2021–2022</p><h2 class="ch-t">Cityblock Health</h2></div></header>
     <div class="ch-body">
-      <p>Cityblock, spun out of Alphabet’s Sidewalk Labs, cares for people on Medicaid and Medicare with complex medical, behavioral and social needs. Its care teams often meet members at home, and health plans pay it a fixed amount per member, so keeping people healthy is the business. The model was close to Antara’s, in the US. It had just raised a new round, and I’d worked with its CTO, Lon Binder, earlier in my career.</p>
+      <p>Cityblock, spun out of Alphabet’s Sidewalk Labs, cares for people on Medicaid and Medicare with complex medical, behavioral and social needs. Its care teams often meet members at home, and health plans pay it a fixed amount per member, so keeping people healthy is the business. The model was close to Antara’s, in the US. It had just raised a new round.</p>
       <p>I led member engagement, the part of the tech team that built for Cityblock’s members directly.</p>
     </div>
     <dl class="facts">
@@ -265,16 +270,16 @@ a.row:hover .t { color: var(--accent); }
   <article class="ch" id="now">
     <header class="ch-head"><span class="ch-n">08</span><div><p class="ch-k">San Francisco · Amsterdam · Now</p><h2 class="ch-t">Back to AI</h2></div></header>
     <div class="ch-body">
-      <p>I joined South Park Commons to go back to where I started. I joined the healthcare group, spent time with researchers, and got back to building with my own hands. I was a finalist at the OpenAI hackathon and in LangChain’s memory hackathon. What I build next comes out of YLab, my company.</p>
+      <p>I joined South Park Commons to go back to where I started. I joined the healthcare group, spent time with researchers, and got back to building with my own hands. I was a finalist at the OpenAI hackathon and in LangChain’s memory hackathon. What I build next comes out of YLab, my AI lab.</p>
     </div>
     <ol class="rows proj">
       <li><span class="row"><span class="main"><span class="t">OpenAI hackathon</span><span class="d">Finalist</span></span><span class="r soft">SPC</span></span></li>
       <li><span class="row"><span class="main"><span class="t">LangChain memory hackathon</span><span class="d">Finalist</span></span><span class="r soft">SPC</span></span></li>
-      <li><span class="row"><span class="main"><span class="t">YLab</span><span class="d">My company</span></span><span class="r">Now</span></span></li>
+      <li><span class="row"><span class="main"><span class="t">YLab</span><span class="d">AI lab</span></span><span class="r">Now</span></span></li>
     </ol>
   </article>
 
-  <footer class="foot"><a href="index.html">daveyoon.com</a><span>Updated November 2026</span></footer>
+  <footer class="foot"><a href="index.html">daveyoon.com</a><span class="social"><a href="https://www.linkedin.com/in/daveyoon/" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a><a href="https://github.com/daveyoon" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg></a><a href="https://x.com/_daveyoon" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.58-6.63 7.58H.48l8.6-9.83L0 1.15h7.6l5.24 6.93 6.06-6.93zm-1.29 19.5h2.04L6.48 3.24H4.3l13.31 17.41z"/></svg></a></span><span>Updated November 2026</span></footer>
 
 </div>
 <div class="palette" id="palette" hidden><div class="palette-box" role="dialog" aria-label="Search the site"><input id="pal-input" type="text" placeholder="Search work, chapters, links…" autocomplete="off" aria-controls="pal-list"><ul id="pal-list" role="listbox"></ul></div></div>
@@ -282,11 +287,11 @@ a.row:hover .t { color: var(--accent); }
   {t:"Work: the full story", k:"page", u:"work.html"},
   {t:"Origins", k:"chapter 1", u:"work.html#origins"},
   {t:"New York: SparkNotes, DonorsChoose", k:"chapter 2", u:"work.html#new-york"},
-  {t:"Between: Earth Institute, Brazil", k:"chapter 3", u:"work.html#brazil"},
+  {t:"Ashoka: CDI, Rio de Janeiro", k:"chapter 3", u:"work.html#brazil"},
   {t:"Samasource", k:"chapter 4 · 2010", u:"work.html#samasource"},
   {t:"SamaHub", k:"Samasource", u:"work.html#samasource"},
   {t:"Microwork", k:"Samasource", u:"work.html#samasource"},
-  {t:"Nairuby", k:"Nairobi", u:"work.html#samasource"},
+  {t:"Nairuby", k:"Nairobi · 2013", u:"work.html#samasource"},
   {t:"FWD.us & Berkeley", k:"chapter 5 · 2013–16", u:"work.html#fwd"},
   {t:"Built by Immigrants", k:"FWD.us", u:"work.html#fwd"},
   {t:"Push4Reform", k:"FWD.us", u:"work.html#fwd"},
@@ -295,7 +300,7 @@ a.row:hover .t { color: var(--accent); }
   {t:"UC Berkeley Haas", k:"teaching · 2017–21", u:"work.html#fwd"},
   {t:"Into healthcare: Antara, USDR, Project N95", k:"chapter 6", u:"work.html#twenty-twenty"},
   {t:"Harris County election clerks", k:"USDR · 2020", u:"work.html#twenty-twenty"},
-  {t:"Cityblock Health", k:"chapter 7 · 2020–22", u:"work.html#cityblock"},
+  {t:"Cityblock Health", k:"chapter 7 · 2021–22", u:"work.html#cityblock"},
   {t:"Back to AI: South Park Commons, YLab", k:"chapter 8 · now", u:"work.html#now"},
   {t:"UNDP", k:"advisor · now", u:"index.html#now"},
   {t:"Untitled incubator", k:"Netherlands & EU · next", u:"index.html#now"},
@@ -305,12 +310,12 @@ a.row:hover .t { color: var(--accent); }
   {t:"Foundation for Learning Equality", k:"board", u:"index.html#boards"},
   {t:"Timby", k:"board", u:"index.html#boards"},
   {t:"Code for America", k:"mentor · since 2010", u:"work.html#samasource"},
+  {t:"Galvanize", k:"mentor · 2013–16", u:"index.html#boards"},
   {t:"Shara", k:"advisor · since 2021", u:"index.html#boards"},
   {t:"Writing", k:"section", u:"index.html#thinking"},
   {t:"Reading I come back to", k:"section", u:"index.html#reading"},
   {t:"Why the World Needs Tri-Sector Leaders", k:"HBR · 2013", u:"https://hbr.org/2013/02/why-the-world-needs-tri-sector"},
   {t:"Places", k:"section", u:"index.html#places"},
-  {t:"Email", k:"dave.yoon@gmail.com", u:"index.html#links"},
   {t:"LinkedIn", k:"in/daveyoon", u:"https://www.linkedin.com/in/daveyoon/"},
   {t:"GitHub", k:"daveyoon", u:"https://github.com/daveyoon"}
 ];
