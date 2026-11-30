@@ -72,6 +72,11 @@ a.row:hover .t { color: var(--accent); }
 .todo { background: var(--todo-bg); color: var(--todo-fg); font: 500 .7rem/1.4 var(--sans); padding: .05rem .35rem; border-radius: 4px; white-space: nowrap; }
 .foot { font: 400 .72rem/1.6 var(--mono); color: var(--faint); display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
 .foot a:hover { color: var(--fg); }
+.foot { align-items: center; }
+.social { display: inline-flex; gap: .9rem; }
+.social a { display: inline-flex; color: var(--mid); }
+.social a:hover { color: var(--fg); }
+.social svg { width: 16px; height: 16px; fill: currentColor; display: block; }
 
 /* Search palette */
 .palette { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.45); display: grid; justify-items: center; align-items: start; padding: max(12vh, calc(env(safe-area-inset-top, 0px) + 2rem)) max(16px, env(safe-area-inset-right, 0px)) 1rem max(16px, env(safe-area-inset-left, 0px)); }
@@ -240,16 +245,8 @@ a.row:hover .t { color: var(--accent); }
     </ol>
   </section>
 
-  <section id="links" aria-labelledby="h-links">
-    <h2 id="h-links">Links</h2>
-    <ol class="rows">
-      <li><a class="row" href="https://www.linkedin.com/in/daveyoon/"><span class="main"><span class="t">LinkedIn</span></span><span class="r">in/daveyoon</span></a></li>
-      <li><a class="row" href="https://github.com/daveyoon"><span class="main"><span class="t">GitHub</span></span><span class="r">daveyoon</span></a></li>
-      <li><a class="row" href="https://x.com/_daveyoon"><span class="main"><span class="t">X</span></span><span class="r">@_daveyoon</span></a></li>
-    </ol>
-  </section>
 
-  <footer class="foot"><span>daveyoon.com</span><span>Updated November 2026</span></footer>
+  <footer class="foot"><a href="index.html">daveyoon.com</a><span class="social"><a href="https://www.linkedin.com/in/daveyoon/" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a><a href="https://github.com/daveyoon" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg></a><a href="https://x.com/_daveyoon" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.58-6.63 7.58H.48l8.6-9.83L0 1.15h7.6l5.24 6.93 6.06-6.93zm-1.29 19.5h2.04L6.48 3.24H4.3l13.31 17.41z"/></svg></a></span><span>Updated November 2026</span></footer>
 
 </div>
 <div class="palette" id="palette" hidden><div class="palette-box" role="dialog" aria-label="Search the site"><input id="pal-input" type="text" placeholder="Search work, chapters, links…" autocomplete="off" aria-controls="pal-list"><ul id="pal-list" role="listbox"></ul></div></div>
