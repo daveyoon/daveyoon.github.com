@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Projects · David Yoon</title>
+<meta name="description" content="David Yoon: engineer and founder. Founding engineer and CTO at Samasource, Head of Engineering at FWD.us, then U.S. Digital Response, Antara and Cityblock. Now building with AI. Amsterdam and San Francisco.">
+<meta property="og:title" content="Projects · David Yoon">
+<meta property="og:description" content="David Yoon: engineer and founder. Founding engineer and CTO at Samasource, Head of Engineering at FWD.us, then U.S. Digital Response, Antara and Cityblock. Now building with AI. Amsterdam and San Francisco.">
+<meta property="og:image" content="https://daveyoon.com/images/portrait.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="images/portrait.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one narrow column of compact, numbered lists; name left, a fact right. Dark first, light on toggle. */
+:root {
+  --bg: #0f0e0d; --fg: #ece8e1; --mid: #8d877e; --faint: #5d5850; --rule: #24221f; --hover: #191816; --accent: #9aa8ff; --chip: #1d1c1a;
+  --todo-bg: #3d3410; --todo-fg: #f3df8f;
+  --sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Geist Mono", ui-monospace, Menlo, monospace;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --bg: #faf9f7; --fg: #161514; --mid: #6f6b65; --faint: #a19c94; --rule: #e8e5e0; --hover: #f1efeb; --accent: #2b41ff; --chip: #f1efeb; --todo-bg: #fff0a6; --todo-fg: #4a3c00; color-scheme: light } }
+:root[data-theme="light"] { --bg: #faf9f7; --fg: #161514; --mid: #6f6b65; --faint: #a19c94; --rule: #e8e5e0; --hover: #f1efeb; --accent: #2b41ff; --chip: #f1efeb; --todo-bg: #fff0a6; --todo-fg: #4a3c00; color-scheme: light }
+* { box-sizing: border-box; }
+html { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 400 15px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+.page { max-width: 38rem; margin: 0 auto; padding-block: 1.75rem 4rem; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 2.5rem; }
+
+.top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.who { display: flex; align-items: center; gap: .65rem; font-weight: 600; letter-spacing: -.01em; }
+.who img { width: 1.75rem; height: 1.75rem; border-radius: 50%; object-fit: cover; }
+.tools { display: flex; gap: .4rem; }
+.tool { font: 400 .75rem/1 var(--mono); color: var(--mid); background: none; border: 1px solid var(--rule); border-radius: 6px; padding: .45rem .6rem; cursor: pointer; display: inline-flex; align-items: center; gap: .4rem; }
+.tool:hover { color: var(--fg); border-color: var(--faint); }
+.tool kbd { font: inherit; color: var(--faint); }
+.subnav { display: flex; flex-wrap: wrap; gap: .3rem .9rem; font: 400 .8rem/1 var(--mono); color: var(--mid); margin-top: -1.25rem; }
+.subnav a:hover, .subnav a[aria-current] { color: var(--fg); }
+
+.lede { margin: 0; font-size: 1.05rem; line-height: 1.6; color: var(--fg); text-wrap: pretty; }
+.lede + .lede { margin-top: .8rem; }
+.lede .m { color: var(--mid); }
+.lede a { border-bottom: 1px solid var(--rule); }
+.lede a:hover { color: var(--accent); border-color: var(--accent); }
+
+section > h2 { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; font: 500 .8rem/1 var(--sans); color: var(--mid); margin: 0 0 .35rem; }
+section > h2 a:hover { color: var(--fg); }
+section > h2 .more { font: 400 .72rem/1 var(--mono); color: var(--faint); }
+ol.rows { list-style: none; margin: 0; padding: 0; counter-reset: row; }
+.rows li { counter-increment: row; }
+.row { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr) auto; gap: .75rem; align-items: baseline; padding: .42rem .4rem; margin: 0 -.4rem; border-radius: 6px; }
+a.row:hover { background: var(--hover); }
+a.row:hover .t { color: var(--accent); }
+.row::before { content: counter(row); font: 400 .72rem/1 var(--mono); color: var(--faint); font-variant-numeric: tabular-nums; }
+.row .main { min-width: 0; display: flex; flex-wrap: wrap; column-gap: .5rem; align-items: baseline; }
+.row .t { font-weight: 500; }
+.row .d { color: var(--mid); font-size: .9rem; }
+.row .r { font: 400 .78rem/1 var(--mono); font-variant-numeric: tabular-nums; color: var(--mid); white-space: nowrap; text-align: right; }
+.row .r.hi { color: var(--fg); }
+@media (min-width: 620px) { .row .main { flex-wrap: nowrap; } .row .d { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } }
+
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; margin-top: .4rem; }
+.stat { background: var(--bg); padding: .8rem .85rem; display: grid; gap: .3rem; }
+.stat b { font: 500 1.25rem/1 var(--mono); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.stat span { font-size: .78rem; color: var(--mid); line-height: 1.3; }
+@media (max-width: 460px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.empty { color: var(--mid); margin: .4rem 0 0; font-size: .9rem; }
+.todo { background: var(--todo-bg); color: var(--todo-fg); font: 500 .7rem/1.4 var(--sans); padding: .05rem .35rem; border-radius: 4px; white-space: nowrap; }
+.foot { font: 400 .72rem/1.6 var(--mono); color: var(--faint); display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+.foot a:hover { color: var(--fg); }
+.foot { align-items: center; }
+.social { display: inline-flex; gap: .9rem; }
+.social a { display: inline-flex; color: var(--mid); }
+.social a:hover { color: var(--fg); }
+.social svg { width: 16px; height: 16px; fill: currentColor; display: block; }
+
+/* Search palette */
+.palette { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.45); display: grid; justify-items: center; align-items: start; padding: max(12vh, calc(env(safe-area-inset-top, 0px) + 2rem)) max(16px, env(safe-area-inset-right, 0px)) 1rem max(16px, env(safe-area-inset-left, 0px)); }
+.palette[hidden] { display: none; }
+.palette-box { width: 100%; max-width: 32rem; background: var(--bg); border: 1px solid var(--rule); border-radius: 10px; box-shadow: 0 20px 60px rgba(0,0,0,.4); overflow: hidden; }
+.palette input { width: 100%; border: 0; border-bottom: 1px solid var(--rule); background: transparent; color: var(--fg); font: 400 .95rem/1 var(--sans); padding: .9rem 1rem; outline: none; }
+.palette ul { list-style: none; margin: 0; padding: .35rem; max-height: 50vh; overflow-y: auto; }
+.palette li a { display: flex; justify-content: space-between; gap: 1rem; padding: .5rem .65rem; border-radius: 6px; }
+.palette li a .k { font: 400 .72rem/1.5 var(--mono); color: var(--faint); white-space: nowrap; }
+.palette li a[aria-selected="true"] { background: var(--hover); color: var(--accent); }
+.palette .none { padding: .8rem 1rem; color: var(--mid); font-size: .9rem; }
+
+/* Work chapters */
+.ph { font: 600 1.6rem/1.15 var(--sans); letter-spacing: -.03em; margin: 0 0 .6rem; }
+.ch { display: grid; gap: .9rem; scroll-margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
+.ch-head { display: grid; grid-template-columns: 1.5rem 1fr; gap: .75rem; align-items: baseline; }
+.ch-n { font: 400 .78rem/1 var(--mono); color: var(--faint); }
+.ch-k { font: 400 .74rem/1.3 var(--mono); color: var(--mid); margin: 0 0 .3rem; }
+.ch-t { font: 600 1.2rem/1.2 var(--sans); letter-spacing: -.02em; margin: 0; }
+.ch-body p { margin: 0 0 .8rem; text-wrap: pretty; }
+.ch-body p:last-child { margin-bottom: 0; }
+.ch-body a, .aside a, .metric a { border-bottom: 1px solid var(--rule); }
+.ch-body a:hover { color: var(--accent); border-color: var(--accent); }
+.facts { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: .7rem 1.25rem; padding: .8rem 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.facts dt { font: 400 .7rem/1.3 var(--mono); color: var(--faint); margin-bottom: .2rem; }
+.facts dd { margin: 0; font-size: .88rem; line-height: 1.4; }
+.links { display: flex; flex-wrap: wrap; gap: .35rem .9rem; margin: 0; font: 400 .76rem/1.5 var(--mono); }
+.links a { color: var(--accent); }
+.links a::after { content: " ↗"; }
+.links a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.aside, .metric, .flow { background: var(--chip); border-radius: 8px; padding: .9rem 1rem; margin: 0; }
+.aside p, .metric p { margin: 0; font-size: .9rem; }
+.aside-k { font: 400 .7rem/1.3 var(--mono) !important; color: var(--faint); margin-bottom: .45rem !important; }
+.metric b, .aside b { font-family: var(--mono); font-weight: 500; color: var(--fg); }
+.flow ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: .45rem; counter-reset: step; }
+@media (min-width: 620px) { .flow ol { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.flow li { counter-increment: step; display: grid; align-content: start; gap: .25rem; padding: .65rem .7rem; background: var(--bg); border-radius: 6px; }
+.flow li b { font: 500 .85rem/1.1 var(--sans); }
+.flow li b::before { content: counter(step) " "; font: 400 .7rem/1 var(--mono); color: var(--accent); }
+.flow li span { font-size: .8rem; line-height: 1.35; color: var(--mid); }
+.flow figcaption { margin-top: .7rem; font-size: .82rem; color: var(--mid); }
+.ch-next { margin: 0; color: var(--mid); font-size: .88rem; }
+.ch-next::before { content: "→ "; color: var(--faint); }
+.proj { margin-top: .2rem; }
+
+.candid { margin: 0; }
+.candid img { width: 100%; height: auto; max-width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 40% 35%; border-radius: 10px; display: block; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* v4 project list */
+.pjs { list-style: none; margin: .6rem 0 0; padding: 0; display: grid; }
+.pj { padding: 1.1rem 0; border-top: 1px solid var(--rule); display: grid; gap: .35rem; scroll-margin-top: 1.5rem; }
+.pj:first-child { border-top: 0; padding-top: .4rem; }
+.pj-h { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr) auto; gap: .75rem; align-items: baseline; }
+.pj-n { font: 400 .72rem/1 var(--mono); color: var(--faint); font-variant-numeric: tabular-nums; }
+.pj-t { font-weight: 600; font-size: 1.02rem; letter-spacing: -.01em; }
+a.pj-t { border-bottom: 1px solid var(--rule); justify-self: start; }
+a.pj-t:hover { color: var(--accent); border-color: var(--accent); }
+.pj-y { font: 400 .78rem/1 var(--mono); color: var(--mid); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pj-m, .pj-d, .pj-i, .pj .links { margin: 0 0 0 2.25rem; }
+.pj-m { font: 400 .74rem/1.4 var(--mono); color: var(--mid); }
+.pj-d { text-wrap: pretty; }
+.pj-i { color: var(--mid); font-size: .92rem; text-wrap: pretty; }
+.pj-k { display: block; font: 400 .68rem/1.3 var(--mono); color: var(--faint); text-transform: uppercase; letter-spacing: .06em; margin: .15rem 0 .15rem; }
+.pj.tba .pj-t { color: var(--mid); }
+@media (max-width: 460px) { .pj-m, .pj-d, .pj-i, .pj .links { margin-left: 0; } }
+
+/* shared header */
+.site-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.site-who { display: flex; align-items: center; gap: .65rem; font: 600 15px/1 "Geist", ui-sans-serif, system-ui, sans-serif; letter-spacing: -.01em; color: var(--fg); text-decoration: none; border: 0; }
+.site-who img { width: 1.75rem; height: 1.75rem; border-radius: 50%; object-fit: cover; }
+.site-nav { display: flex; align-items: center; gap: 1rem; font: 400 .8rem/1 "Geist Mono", ui-monospace, monospace; }
+.site-top .site-nav { border: 0; padding: 0; flex-wrap: nowrap; color: var(--mid); }
+.site-nav a { color: var(--mid); text-decoration: none; border: 0; }
+.site-nav a:hover, .site-nav a[aria-current] { color: var(--fg); }
+.site-theme { display: inline-grid; place-items: center; width: 2rem; height: 2rem; padding: 0; background: none; border: 1px solid var(--rule); border-radius: 6px; color: var(--mid); cursor: pointer; }
+.site-theme:hover { color: var(--fg); }
+.site-theme svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.site-theme .i-moon { display: none; }
+:root[data-mode="light"] .site-theme .i-sun { display: none; }
+:root[data-mode="light"] .site-theme .i-moon { display: block; }
+</style>
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<div class="page">
+  <header class="site-top"><a class="site-who" href="index.html"><img src="images/portrait.jpg" alt="" width="28" height="28">David Yoon</a><nav class="site-nav" aria-label="Site"><a href="projects.html" aria-current="page">Projects</a><button class="site-theme" id="theme-btn" type="button" aria-label="Switch between light and dark"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></nav></header>
+  <section id="building" aria-labelledby="h-building">
+    <h2 id="h-building">Building</h2>
+    <ol class="pjs">
+    <li class="pj tba" id="tba">
+      <div class="pj-h"><span class="pj-n">01</span><span class="pj-t">Stealth</span><span class="pj-y">Next</span></div>
+      <p class="pj-d">A community for builders in the Netherlands and the EU. More soon.</p>
+    </li>
+    <li class="pj" id="ylab">
+      <div class="pj-h"><span class="pj-n">02</span><span class="pj-t">YLab</span><span class="pj-y">Now</span></div>
+      <p class="pj-m">Founder · AI lab</p>
+      <p class="pj-d">A small lab where I build new products on today’s AI models, from first prototype to something people use.</p>
+    </li>
+    <li class="pj" id="hackathons">
+      <div class="pj-h"><span class="pj-n">03</span><span class="pj-t">OpenAI and LangChain</span><span class="pj-y"></span></div>
+      <p class="pj-m">South Park Commons</p>
+      <p class="pj-d">Weekend builds while re-learning AI from the ground up: finalist at the OpenAI hackathon and in LangChain’s memory challenge.</p>
+      <p class="pj-i"><span class="pj-k">Why it mattered</span>A fast way to find out what the new models can and can’t do, before betting a company on it.</p>
+    </li>
+    <li class="pj" id="cityblock">
+      <div class="pj-h"><span class="pj-n">04</span><a class="pj-t" href="https://www.cityblock.com/">Cityblock</a><span class="pj-y">2021–22</span></div>
+      <p class="pj-m">Head of Member Engagement · Cityblock Health</p>
+      <p class="pj-d">Led the member-facing side of the tech team at a care company serving people on Medicaid with complex health and social needs.</p>
+      <p class="pj-i"><span class="pj-k">Why it mattered</span>People on Medicaid with complex needs are among the hardest to serve and the most expensive to get wrong. Cityblock, spun out of Alphabet’s Sidewalk Labs, built care teams and its own software around them, paid for keeping members healthy rather than per visit.</p>
+      <p class="links"><a href="https://www.notboring.co/p/cityblock-health">Not Boring on Cityblock</a></p>
+    </li>
+    <li class="pj" id="harris">
+      <div class="pj-h"><span class="pj-n">05</span><a class="pj-t" href="https://www.usdigitalresponse.org/resources/automating-harris-countys-student-election-clerk-program">U.S. Digital Response</a><span class="pj-y">2020</span></div>
+      <p class="pj-m">Tech lead · Harris County student election clerks</p>
+      <p class="pj-d">The system Texas’s largest county used to recruit and place poll workers during COVID. The first version was live in under two weeks.</p>
+      <p class="pj-i"><span class="pj-k">Why it mattered</span>It processed 7,000+ applications, against about 5,000 reviewed by hand in a normal year, and staffed 700+ clerks across 100+ polling places. Election Day had almost no lines, and the program won a 2020 EAC Clearinghouse Award.</p>
+      <p class="links"><a href="https://www.usdigitalresponse.org/resources/automating-harris-countys-student-election-clerk-program">USDR case study</a></p>
+    </li>
+    <li class="pj" id="n95">
+      <div class="pj-h"><span class="pj-n">06</span><span class="pj-t">Project N95</span><span class="pj-y">2020</span></div>
+      <p class="pj-m">Engineering lead · PPE marketplace</p>
+      <p class="pj-d">A marketplace that matched hospitals and health workers with protective equipment in the first months of the pandemic.</p>
+      <p class="pj-i"><span class="pj-k">Why it mattered</span>When supply chains broke, it gave front-line workers a vetted place to find masks and gloves.</p>
+    </li>
+    <li class="pj" id="antara">
+      <div class="pj-h"><span class="pj-n">07</span><a class="pj-t" href="https://www.antarahealth.com/">Antara Health</a><span class="pj-y">2020</span></div>
+      <p class="pj-m">Engineering · Nairobi</p>
+      <p class="pj-d">Helped get a virtual-first primary care company off the ground in Nairobi: telemedicine plus nurse health navigators, paid for by insurers per member.</p>
+      <p class="pj-i"><span class="pj-k">Why it mattered</span>It brought ongoing, coordinated primary care to members in Kenya, rather than one-off clinic visits, paid for by insurers instead of out of pocket. A model for affordable care in emerging markets, built where it would be used.</p>
+      <p class="links"><a href="https://www.notboring.co/p/antara-health-natively-integrated">Not Boring on Antara</a></p>
+    </li>
+    <li class="pj" id="berkeley">
+      <div class="pj-h"><span class="pj-n">08</span><a class="pj-t" href="https://haas.berkeley.edu/wp-content/uploads/Syllabus-UGBA39E-Civic-Technology.pdf">UC Berkeley Haas</a><span class="pj-y">2017–21</span></div>
+      <p class="pj-m">Co-instructor · Civic Technology</p>
+      <p class="pj-d">An undergraduate course on technology in government and politics, co-taught with David Evan Harris. Guests included 18F, the former CTOs of both the DNC and the RNC, and Verified Voting.</p>
+      <p class="pj-i"><span class="pj-k">Why it mattered</span>It brought practitioners from government and both major parties into the classroom, so business students saw how technology actually gets built and used in public life.</p>
+      <p class="links"><a href="https://haas.berkeley.edu/wp-content/uploads/Syllabus-UGBA39E-Civic-Technology.pdf">Syllabus</a></p>
+    </li>
+    <li class="pj" id="fwd">
+      <div class="pj-h"><span class="pj-n">09</span><a class="pj-t" href="https://www.fwd.us/">FWD.us</a><span class="pj-y">2013–16</span></div>
+      <p class="pj-m">Head of Engineering</p>
+      <p class="pj-d">A bipartisan advocacy group started in 2013 by Mark Zuckerberg, Joe Green and other tech leaders to push for comprehensive immigration reform. I ran engineering. We shipped Built by Immigrants, a storytelling platform launched at SXSW; Push4Reform, tools that let supporters reach their representatives across party lines; and Immigrant Heritage Month, now marked each June.</p>
+      <p class="pj-i"><span class="pj-k">Why it mattered</span>It brought technologists into immigration politics and put faces on the case for reform when the debate was mostly numbers. Supporters turned agreement into calls and letters to Congress during the 2013 push, the year the Senate passed a reform bill, and ideas from our tools later showed up in products like Brigade and Town Hall.</p>
+    </li>
+    <li class="pj" id="nairuby">
+      <div class="pj-h"><span class="pj-n">10</span><a class="pj-t" href="https://github.com/nairuby">Nairuby</a><span class="pj-y">2013</span></div>
+      <p class="pj-m">Co-founder · Nairobi</p>
+      <p class="pj-d">Started Nairobi’s Ruby community while building Samasource’s engineering team there.</p>
+      <p class="pj-i"><span class="pj-k">Why it mattered</span>Gave local developers a place to learn and meet as the city’s tech sector took off.</p>
+      <p class="links"><a href="https://github.com/nairuby">GitHub</a></p>
+    </li>
+    <li class="pj" id="samahub">
+      <div class="pj-h"><span class="pj-n">11</span><a class="pj-t" href="https://www.sama.com/">Samasource</a><span class="pj-y">2010</span></div>
+      <p class="pj-m">Founding engineer &amp; CTO · SamaHub</p>
+      <p class="pj-d">We built SamaHub, one of the first data annotation platforms. It took in data, onboarded and trained remote workers in East Africa and elsewhere, collected their work, and checked quality against gold data.</p>
+      <p class="pj-i"><span class="pj-k">Why it mattered</span>We were labeling training data years before deep learning made it an industry, and paying people fairly to do it. Randomized trials studied the effect on workers’ incomes, and the model was written up in HBR and by the World Bank. Samasource, now Sama, grew into one of the major providers of AI training data.</p>
+      <p class="links"><a href="https://hbr.org/2012/12/the-microwork-solution">HBR, 2012</a><a href="https://documents.worldbank.org/curated/en/529481468140639204/pdf/ACS36850ESW0P1015B00PUBLIC00A9R7B83.pdf">World Bank report</a><a href="https://www.youtube.com/watch?v=1Ce9EfF2lHE">Leila Janah on microwork</a></p>
+    </li>
+    <li class="pj" id="donorschoose">
+      <div class="pj-h"><span class="pj-n">12</span><a class="pj-t" href="https://www.donorschoose.org/">DonorsChoose</a><span class="pj-y"></span></div>
+      <p class="pj-m">Tech lead · via Cake &amp; Arrow</p>
+      <p class="pj-d">Tech lead on an early version of the crowdfunding platform for public-school teachers.</p>
+      <p class="pj-i"><span class="pj-k">Why it mattered</span>A pioneer of online crowdfunding, nearly a decade before Kickstarter. Teachers have since raised more than $1.6 billion for nearly 3 million classroom projects.</p>
+    </li>
+    <li class="pj" id="sparknotes">
+      <div class="pj-h"><span class="pj-n">13</span><span class="pj-t">SparkNotes</span><span class="pj-y"></span></div>
+      <p class="pj-m">Engineer · New York</p>
+      <p class="pj-d">An early education site, built by founders who understood the early web.</p>
+      <p class="pj-i"><span class="pj-k">Why it mattered</span>One of the first big education sites on the web, built by the founders who went on to start OkCupid. Barnes &amp; Noble bought it in 2001, and by 2011 it reached more than 10 million students a month.</p>
+    </li>
+    <li class="pj" id="aeon">
+      <div class="pj-h"><span class="pj-n">14</span><a class="pj-t" href="https://artaeonbooks.ca/">Aeon Press</a><span class="pj-y"></span></div>
+      <p class="pj-m">Halifax</p>
+      <p class="pj-d">An independent poetry press publishing the work of Myong G. Yoon (Art Aeon).</p>
+    </li>
+    </ol>
+  </section>
+
+  <section id="also" aria-labelledby="h-also">
+    <h2 id="h-also">Also</h2>
+    <ol class="rows">
+      <li><span class="row"><span class="main"><span class="t">Foundation for Learning Equality</span><span class="d">Board, since KA Lite · helped raise $20M+</span></span><span class="r"></span></span></li>
+      <li><span class="row"><span class="main"><span class="t">Timby</span><span class="d">Board</span></span><span class="r"></span></span></li>
+      <li><span class="row"><span class="main"><span class="t">Code for America</span><span class="d">Early mentor, since 2010</span></span><span class="r"></span></span></li>
+      <li><span class="row"><span class="main"><span class="t">Schmidt Futures</span><span class="d">Mentor</span></span><span class="r"></span></span></li>
+      <li><span class="row"><span class="main"><span class="t">Galvanize</span><span class="d">Mentor, 2013–16</span></span><span class="r"></span></span></li>
+      <li><span class="row"><span class="main"><span class="t">Shara</span><span class="d">Advisor, since 2021</span></span><span class="r"></span></span></li>
+      <li><span class="row"><span class="main"><span class="t">World Bank</span><span class="d">Advisor</span></span><span class="r"></span></span></li>
+      <li><span class="row"><span class="main"><span class="t">UNDP</span><span class="d">Advisor, now</span></span><span class="r"></span></span></li>
+    </ol>
+  </section>
+
+  <footer class="foot"><a href="index.html">daveyoon.com</a><span class="social"><a href="https://www.linkedin.com/in/daveyoon/" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a><a href="https://github.com/daveyoon" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg></a><a href="https://x.com/_daveyoon" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.58-6.63 7.58H.48l8.6-9.83L0 1.15h7.6l5.24 6.93 6.06-6.93zm-1.29 19.5h2.04L6.48 3.24H4.3l13.31 17.41z"/></svg></a></span><span>Updated December 2026</span></footer>
+
+</div>
+
+
+
+<script>
+{
+  const root = document.documentElement, mq = matchMedia('(prefers-color-scheme: light)');
+  const mode = () => root.getAttribute('data-theme') || (mq.matches ? 'light' : 'dark');
+  const sync = () => root.setAttribute('data-mode', mode());
+  sync(); mq.addEventListener('change', sync);
+  document.getElementById('theme-btn').addEventListener('click', () => {
+    const next = mode() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next); sync();
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+}
+</script>
+</body>
+</html>
