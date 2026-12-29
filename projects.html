@@ -143,15 +143,27 @@ a.pj-t:hover { color: var(--accent); border-color: var(--accent); }
 .pj-k { display: block; font: 400 .68rem/1.3 var(--mono); color: var(--faint); text-transform: uppercase; letter-spacing: .06em; margin: .15rem 0 .15rem; }
 .pj.tba .pj-t { color: var(--mid); }
 @media (max-width: 460px) { .pj-m, .pj-d, .pj-i, .pj .links { margin-left: 0; } }
+
+/* shared header */
+.site-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.site-who { display: flex; align-items: center; gap: .65rem; font: 600 15px/1 "Geist", ui-sans-serif, system-ui, sans-serif; letter-spacing: -.01em; color: var(--fg); text-decoration: none; border: 0; }
+.site-who img { width: 1.75rem; height: 1.75rem; border-radius: 50%; object-fit: cover; }
+.site-nav { display: flex; align-items: center; gap: 1rem; font: 400 .8rem/1 "Geist Mono", ui-monospace, monospace; }
+.site-top .site-nav { border: 0; padding: 0; flex-wrap: nowrap; color: var(--mid); }
+.site-nav a { color: var(--mid); text-decoration: none; border: 0; }
+.site-nav a:hover, .site-nav a[aria-current] { color: var(--fg); }
+.site-theme { display: inline-grid; place-items: center; width: 2rem; height: 2rem; padding: 0; background: none; border: 1px solid var(--rule); border-radius: 6px; color: var(--mid); cursor: pointer; }
+.site-theme:hover { color: var(--fg); }
+.site-theme svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.site-theme .i-moon { display: none; }
+:root[data-mode="light"] .site-theme .i-sun { display: none; }
+:root[data-mode="light"] .site-theme .i-moon { display: block; }
 </style>
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 </head>
 <body>
 <div class="page">
-  <header class="top">
-    <a class="who" href="index.html"><img src="images/portrait.jpg" alt="" width="28" height="28">David Yoon</a>
-    <div class="tools"><button class="tool" id="search-btn" type="button">Search <kbd>⌘K</kbd></button><button class="tool" id="theme-btn" type="button" aria-label="Switch light or dark theme">Theme</button></div>
-  </header>
-  <nav class="subnav" aria-label="Site"><a href="index.html">Home</a><a href="projects.html" aria-current="page">Projects</a><a href="projects.html#also">Also</a></nav>
+  <header class="site-top"><a class="site-who" href="index.html"><img src="images/portrait.jpg" alt="" width="28" height="28">David Yoon</a><nav class="site-nav" aria-label="Site"><a href="projects.html" aria-current="page">Projects</a><button class="site-theme" id="theme-btn" type="button" aria-label="Switch between light and dark"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></nav></header>
   <section id="building" aria-labelledby="h-building">
     <h2 id="h-building">Building</h2>
     <ol class="pjs">
@@ -174,7 +186,7 @@ a.pj-t:hover { color: var(--accent); border-color: var(--accent); }
       <p class="links"><a href="https://hbr.org/2012/12/the-microwork-solution">HBR, 2012</a><a href="https://documents.worldbank.org/curated/en/529481468140639204/pdf/ACS36850ESW0P1015B00PUBLIC00A9R7B83.pdf">World Bank report</a><a href="https://www.youtube.com/watch?v=1Ce9EfF2lHE">Leila Janah on microwork</a></p>
     </li>
     <li class="pj" id="cityblock">
-      <div class="pj-h"><span class="pj-n">04</span><a class="pj-t" href="https://www.cityblock.com/">Member engagement at Cityblock</a><span class="pj-y">2021–22</span></div>
+      <div class="pj-h"><span class="pj-n">04</span><a class="pj-t" href="https://www.cityblock.com/">Cityblock</a><span class="pj-y">2021–22</span></div>
       <p class="pj-m">Head of Member Engagement · Cityblock Health</p>
       <p class="pj-d">Led the member-facing side of the tech team at a care company serving people on Medicaid with complex health and social needs.</p>
       <p class="links"><a href="https://www.notboring.co/p/cityblock-health">Not Boring on Cityblock</a></p>
@@ -275,83 +287,21 @@ a.pj-t:hover { color: var(--accent); border-color: var(--accent); }
   <footer class="foot"><a href="index.html">daveyoon.com</a><span class="social"><a href="https://www.linkedin.com/in/daveyoon/" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a><a href="https://github.com/daveyoon" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg></a><a href="https://x.com/_daveyoon" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.58-6.63 7.58H.48l8.6-9.83L0 1.15h7.6l5.24 6.93 6.06-6.93zm-1.29 19.5h2.04L6.48 3.24H4.3l13.31 17.41z"/></svg></a></span><span>Updated December 2026</span></footer>
 
 </div>
-<div class="palette" id="palette" hidden><div class="palette-box" role="dialog" aria-label="Search the site"><input id="pal-input" type="text" placeholder="Search projects…" autocomplete="off" aria-controls="pal-list"><ul id="pal-list" role="listbox"></ul></div></div>
-<script>window.SEARCH_ITEMS = [
-  {t:"YLab", k:"project", u:"projects.html#ylab"},
-  {t:"Hackathon builds", k:"project", u:"projects.html#hackathons"},
-  {t:"SamaHub", k:"project", u:"projects.html#samahub"},
-  {t:"Member engagement at Cityblock", k:"project", u:"projects.html#cityblock"},
-  {t:"Harris County student election clerks", k:"project", u:"projects.html#harris"},
-  {t:"Project N95 marketplace", k:"project", u:"projects.html#n95"},
-  {t:"Antara Health", k:"project", u:"projects.html#antara"},
-  {t:"Civic Technology at Berkeley Haas", k:"project", u:"projects.html#berkeley"},
-  {t:"Built by Immigrants", k:"project", u:"projects.html#bbi"},
-  {t:"Push4Reform", k:"project", u:"projects.html#push4reform"},
-  {t:"Hustle", k:"project", u:"projects.html#hustle"},
-  {t:"Immigrant Heritage Month", k:"project", u:"projects.html#ihm"},
-  {t:"Nairuby", k:"project", u:"projects.html#nairuby"},
-  {t:"DonorsChoose", k:"project", u:"projects.html#donorschoose"},
-  {t:"SparkNotes", k:"project", u:"projects.html#sparknotes"},
-  {t:"Aeon Press", k:"project", u:"projects.html#aeon"},
-  {t:"TBA", k:"project", u:"projects.html#tba"},
-  {t:"Foundation for Learning Equality", k:"Board, since KA Lite · helped raise $20M+", u:"projects.html#also"},
-  {t:"Timby", k:"Board", u:"projects.html#also"},
-  {t:"Code for America", k:"Early mentor, since 2010", u:"projects.html#also"},
-  {t:"Galvanize", k:"Mentor, 2013–16", u:"projects.html#also"},
-  {t:"Shara", k:"Advisor, since 2021", u:"projects.html#also"},
-  {t:"World Bank", k:"Advisor", u:"projects.html#also"},
-  {t:"UNDP", k:"Advisor, now", u:"projects.html#also"},
-  {t:"Home", k:"page", u:"index.html"}
-];
-</script>
+
+
 
 <script>
-(function () {
-  var root = document.documentElement;
-  try { var saved = localStorage.getItem('theme'); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
-  var themeBtn = document.getElementById('theme-btn');
-  if (themeBtn) themeBtn.addEventListener('click', function () {
-    var cur = root.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-    var next = cur === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
+{
+  const root = document.documentElement, mq = matchMedia('(prefers-color-scheme: light)');
+  const mode = () => root.getAttribute('data-theme') || (mq.matches ? 'light' : 'dark');
+  const sync = () => root.setAttribute('data-mode', mode());
+  sync(); mq.addEventListener('change', sync);
+  document.getElementById('theme-btn').addEventListener('click', () => {
+    const next = mode() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next); sync();
     try { localStorage.setItem('theme', next); } catch (e) {}
   });
-
-  // Search: every row and chapter on the site, filtered as you type.
-  var items = window.SEARCH_ITEMS || [];
-  var pal = document.getElementById('palette'), input = document.getElementById('pal-input'), list = document.getElementById('pal-list');
-  var sel = 0, shown = [], opener = null;
-  function render() {
-    var q = input.value.trim().toLowerCase();
-    shown = items.filter(function (it) { return !q || (it.t + ' ' + it.k).toLowerCase().indexOf(q) > -1; }).slice(0, 12);
-    if (sel >= shown.length) sel = 0;
-    list.innerHTML = shown.length ? '' : '<li class="none">Nothing matches that.</li>';
-    shown.forEach(function (it, i) {
-      var li = document.createElement('li'), a = document.createElement('a');
-      a.href = it.u; a.setAttribute('role', 'option'); a.setAttribute('aria-selected', String(i === sel));
-      a.innerHTML = '<span></span><span class="k"></span>';
-      a.firstChild.textContent = it.t; a.lastChild.textContent = it.k;
-      a.addEventListener('click', close);
-      li.appendChild(a); list.appendChild(li);
-    });
-  }
-  function open() { opener = document.activeElement; pal.hidden = false; input.value = ''; sel = 0; render(); input.focus(); }
-  function close() { pal.hidden = true; if (opener && opener.focus) opener.focus(); }
-  var sBtn = document.getElementById('search-btn');
-  if (sBtn) sBtn.addEventListener('click', open);
-  pal.addEventListener('click', function (e) { if (e.target === pal) close(); });
-  input.addEventListener('input', function () { sel = 0; render(); });
-  document.addEventListener('keydown', function (e) {
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); pal.hidden ? open() : close(); return; }
-    if (pal.hidden) return;
-    if (e.key === 'Escape') { close(); }
-    else if (e.key === 'ArrowDown') { e.preventDefault(); sel = Math.min(sel + 1, shown.length - 1); render(); }
-    else if (e.key === 'ArrowUp') { e.preventDefault(); sel = Math.max(sel - 1, 0); render(); }
-    else if (e.key === 'Enter' && shown[sel]) { e.preventDefault(); var u = shown[sel].u; close(); location.href = u; }
-  });
-})();
+}
 </script>
-
-
 </body>
 </html>
